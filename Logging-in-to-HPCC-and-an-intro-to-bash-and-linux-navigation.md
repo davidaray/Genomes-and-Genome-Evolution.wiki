@@ -207,6 +207,7 @@ This will search the available modules and let you know how to load it if it’s
 For more information about loading modules, look here: http://www.depts.ttu.edu/hpcc/userguides/general_guides/software_environment.php.
 More details and examples of basic maneuvering and use of Quanah can be found in the HPCC user guides: http://www.depts.ttu.edu/hpcc/userguides/index.php.
 
+**Acknowledgements**
 Some portions of this document were modified from: https://linuxconfig.org/bash-scripting-tutorial-for-beginners#h8-relative-vs-absolute-path
 
 
