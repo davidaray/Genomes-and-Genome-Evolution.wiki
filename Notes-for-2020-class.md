@@ -4,3 +4,6 @@ Add Transcriptome assembly tutorial
 
 Complete RADSeq tutorial
 
+PSMC plots
+
+
