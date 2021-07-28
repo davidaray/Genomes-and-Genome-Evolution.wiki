@@ -2,6 +2,6 @@ I've redesigned this class over the past two years to make it much more hands-on
 
 To the right, you will find all of the exercises I hope to have you complete in throughout the semester.
 
-These tutorials are meant to be worked through and read word-for-word. I will cover much o the material that's in these tutorials in class but not all. **The information included in these exercises is fair game for the exams regardless of whether I cover the same material in detail during the lectures.** 
+These tutorials are meant to be worked through and read word-for-word. I will cover much of the material that's in these tutorials in class but not all. **The information included in these exercises is fair game for the exams regardless of whether I cover the same material in detail during the lectures.** 
 
 So, work through them conscientiously and with an eye to detail.
