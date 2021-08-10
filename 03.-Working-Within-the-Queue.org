@@ -18,42 +18,47 @@ and then go to that directory.
 
 Before you run the script, peek at the the queue with 
 
+`squeue`
+
+A very long list will appear. It's long because it lists every active and queued job from every user. 
+
+Generally, we don't care about anything others are running. So, let's only look at what you're running.
+
 `squeue -u <eraider>`
 
 The -u portion of the command tells the scheduler to show only jobs for a specific user (you, in this case).  
 
-Assuming you don't have other jobs running, you should see nothing or this:
-```
-quanah:$ squeue -u <eraider>
-job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID
-------------------------------------------------------------------------------------------------------------------------------------------------
-```
+Assuming you don't have other jobs running, you'll see nothing.
 
-Then run the script using: 
+Now, run the counter script using: 
 
 `sbatch counter.sh`
 
 and look at the queue again.  The details will be different but it should look something like this:
 
 ```
-quanah:$ squeue -u <eraider>
-           JOBID PARTITION     NAME     USER   ST      TIME    NODES NODELIST(REASON)
-           2954962    quanah  counter   daray  R       0:15      1   cpu-1-42
+login-20-25:$ squeue -u <eraider>
+   2968376     nocona    3581   R     daray   counter        6:08      1      1   normal  cpu-23-12
 ```
-
+Each column means something. Here are the column headers that you're not seeing.
+```
+     JOBID  PARTITION  PRIORI  ST      USER      NAME        TIME  NODES   CPUS      QOS  NODELIST(REASON)
+```
 This shows that your job is running on whatever compute node to which it was assigned. Important things to notice.
 
 * 'JOBID' for this job is 2954962. What's yours? It will be important if you want to kill this job or keep up with that's happening with it.
-* 'NAME' Try to name your jobs something easily identifiable but also note that you'll only see up to 8 characters.
 * 'PARTITION' The partition (part of HPCC) on which you set your job running.
-* 'USER' That's you. You can view processes other people are running but that's not important right now.
-* 'ST' This tells you the state of your job, i.e. whether your job is running or not. 
+* 'PRIORI'  is the priority status in the queue. The higher the number, the better for getting your job run.
+* 'ST' Your jobs status.
   * 'R' (running) is good.
   * 'PD' (pending) still good but you gotta wait your turn in the queue.
-  * 'CG' (completing). Your job is ending without finishing.  This usually means something was wrong with your script.
+  * 'CG' (completing). Your job is ending without finishing.  This usually means something was wrong with your script* USER You can figure this one out.
+* 'NAME' Try to name your jobs something easily identifiable but also note that you'll only see up to 8 characters.* 'USER' That's you. You can view processes other people are running but that's not important right now.
 * 'TIME' Time your script has been running.
 * 'NODES' The number of nodes assigned to this task.
-* 'NODELIST' The list of nodes assigned to this task.
+* 'CPUS' The list of nodes assigned to this task.
+* 'QOS' Quality of service. This has information on why your job may be being held up or other data.
+* 'NODELIST(REASON) Will tell you which specific nodes you're using or the reason for your job hold.
 
 More information is available if you type `man squeue`
 
@@ -108,7 +113,7 @@ You should see at least two new files called `counter.o<job-ID>` and `counter.e<
 
 To see what's happening in this file, use `tail` with the `-f` (follow) option.
 
-`tail -f counter.o<job-ID>`
+`tail -f counter.<job-ID>.out`
 
 You should see a growing set of numbers. The actual numbers you see will depend on how far into the run, the program has gotten. Below is what you'd see if you started to follow the file after the script had already counted to '19'. Watch it for a few seconds and see what happens.
 
@@ -141,9 +146,9 @@ Anytime you want to kill a job just type
 
 `scancel <job-ID>`.
 
-You can also view any interactive sessions you might have active using squeue. Grab 10 processors with an interactive login.
+You can also view any interactive sessions you might have active using squeue. Grab 10 processors on quanah or nocona with an interactive login.
 
-`interactive -p quanah -c 10`. * Notice that these are the similar to the last three lines of the submission script header.
+`interactive -p nocona -c 10` or `interactive -p quanah -c 10`. * Notice that these entries are the similar to the last three lines of the submission script header.
 
 Now check the queue.
 
