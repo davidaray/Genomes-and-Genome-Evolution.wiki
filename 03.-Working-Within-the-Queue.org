@@ -40,10 +40,11 @@ and look at the queue again.  The details will be different but it should look s
 login-20-25:$ squeue -u <eraider>
    2968376     nocona    3581   R     daray   counter        6:08      1      1   normal  cpu-23-12
 ```
-Each column means something. Here are the column headers that you're not seeing.
+Each column means something. Here are the column headers that you're not seeing because you've selected only lines with your ID on it.
 ```
      JOBID  PARTITION  PRIORI  ST      USER      NAME        TIME  NODES   CPUS      QOS  NODELIST(REASON)
 ```
+
 This shows that your job is running on whatever compute node to which it was assigned. Important things to notice.
 
 * 'JOBID' for this job is 2954962. What's yours? It will be important if you want to kill this job or keep up with that's happening with it.
@@ -69,9 +70,9 @@ View counter.sh in `less`:
 ```
 #!/bin/bash
 #SBATCH --job-name=counter
-#SBATCH --output=%x.o%j
-#SBATCH --error=%x.e%j
-#SBATCH --partition=quanah
+#SBATCH --output=%x.%j.out
+#SBATCH --error=%x.%j.err
+#SBATCH --partition=nocona
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 
@@ -87,9 +88,9 @@ The first 7 lines are the submission script 'header'. Most of this stuff is stan
 
 * '#!/bin/bash' Sets the command interpreter path. In this case, we're using bash and that interpeter is located at /bin/bash.
 * '#SBATCH --job-name=counter' Name your job 'counter'.
-* '#SBATCH --output=%x.o%j' Indicates the name of the standard output file. For example 'counter.o1915516'.
-* '#SBATCH --error=%x.e%j' Indicates the name of the standard error file. For example, 'counter.e1915516'.
-* '#SBATCH --partition=quanah' Instructs the schedule to use the partition named 'quanah'.
+* '#SBATCH --output=%x.%j' Indicates the name of the standard output file. For example 'counter.o1915516'.
+* '#SBATCH --error=%x.%j' Indicates the name of the standard error file. For example, 'counter.e1915516'.
+* '#SBATCH --partition=nocona' Instructs the schedule to use the partition named 'nocona'. You could also choose quanah or ivy.
 * '#SBATCH --nodes=1' Instructs the scheduler to use one node.
 * '#SBATCH --ntasks-per-node=1' Instructs the scheduler to use one task per node. 
 
@@ -109,7 +110,7 @@ This sets up variable, 'i', that ranges from 1 to 1000, counting by 1's, and the
 
 To see what's happening, we can look at the standard output file. To find out what that standard output file is named use `ls`.
 
-You should see at least two new files called `counter.o<job-ID>` and `counter.e<job-ID>`. The job-ID will be the value you got from the first column of the `squeue` results.
+You should see at least two new files called `counter.<job-ID>.out` and `counter.<job-ID>.err`. The job-ID will be the value you got from the first column of the `squeue` results.
 
 To see what's happening in this file, use `tail` with the `-f` (follow) option.
 
@@ -118,7 +119,7 @@ To see what's happening in this file, use `tail` with the `-f` (follow) option.
 You should see a growing set of numbers. The actual numbers you see will depend on how far into the run, the program has gotten. Below is what you'd see if you started to follow the file after the script had already counted to '19'. Watch it for a few seconds and see what happens.
 
 ```
-quanah:$ tail -f counter.o1915525
+:$ tail -f counter.1915525.out
 3
 4
 5
@@ -150,16 +151,15 @@ You can also view any interactive sessions you might have active using squeue. G
 
 `interactive -p nocona -c 10` or `interactive -p quanah -c 10`. * Notice that these entries are the similar to the last three lines of the submission script header.
 
-Now check the queue.
+Now check the queue. Assuming your counter script is still running, you'll see something like this. 
 
 ```
 cpu-4-7:$ squeue -u <eraider>
-             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-           2955070    quanah INTERACT    daray  R       0:28      1 cpu-4-7
-
+           2968516    nocona  counter    daray  R       0:00      1 (None)
+           2968515    nocona INTERACT    daray  R       0:15      1 cpu-25-60
 ```
 
-Notice that it shows INTERACT as the job name
+Your interactive session is named INTERACT (remember, the queue will only give you the first 8 characters of the job name).
 
 To exit your interactive session, type `exit` or kill that process with `scancel <job-ID>`.
 
