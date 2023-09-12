@@ -4,7 +4,7 @@ Connecting to HPCC using your computer is OS sensitive and depends on whether yo
 
 ## Windows users
 
-Windows users may follow the instructions found [here](https://www.depts.ttu.edu/hpcc/userguides/general_guides/login_general.php). 
+Windows users may follow the instructions found below. More extensive details are provided [here](https://www.depts.ttu.edu/hpcc/userguides/general_guides/login_general.php#windows). 
 
 Briefly, you can follow the same process as you did using the computers in Biology 405.
 
@@ -25,6 +25,8 @@ Briefly, you can follow the same process as you did using the computers in Biolo
 - Use either MobaXterm or Bitvise as described for the classroom computers in [Exercise 01](https://github.com/davidaray/Genomes-and-Genome-Evolution/wiki/01.-Logging-In-to-HPCC-and-an-Intro-to-Bash-and-Linux-Navigation). 
 
 ## Mac users (you poor deluded souls)
+
+Mac users may follow the instructions found below. More extensive details are provided [here](https://www.depts.ttu.edu/hpcc/userguides/general_guides/login_general.php#linux).
 
 #### If on campus:
 
