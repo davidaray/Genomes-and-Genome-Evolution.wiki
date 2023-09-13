@@ -18,7 +18,7 @@ Briefly, you can follow the same process as you did using the computers in Biolo
 
 #### If off campus:
 
-- Download and install [TTU Global Protect VPN Client](https://askit.ttu.edu/kb_view.do?sysparm_article=KB0025277n). This will connect you to the TTU network remotely and requires your eraider username and password. 
+- Download and install [TTU Global Protect VPN Client](https://askit.ttu.edu/kb_view.do?sysparm_article=KB0025277n). This will connect you to the TTU network remotely and requires your eraider username and password. Domain = vpn.ttu.edu
 
 - Download and install [Duo Multi-factor Authentication](https://askit.ttu.edu/sp?id=kb_article_view&sysparm_article=KB0029248). This will require an app on your phone or confirmation via text message. 
 
