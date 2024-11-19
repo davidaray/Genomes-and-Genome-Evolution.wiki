@@ -75,7 +75,7 @@ The last arguments for data input are for raw RNA-Seq which are automatically do
 
 The other sections of the help page contain arguments related to how you want the algorithm to behave. I reccommend you have a close look at all of them, especially if you are performing a genome annotation in non-model organisms. The arguments we are using from all of those options are `--softmasking` which indicates to the gene finders that we have marked repetitive regions in the DNA with lowercase letters (a,t,c,g); `--threads` to speed up the process using all cores available. I use `$SLURM_NTASKS` there because it takes the number that we provide in `#SBATCH --ntasks=36` and uses all those processors by default. Finally, `--gff3` is a personal preference to get a `GFF3` besides the `GTF` file that BRAKER3 gives as default. For me, it is more convenient to transform GFF3 files into various formats and extract relevant information.
 
-This example took around 7 hours to complete, so make sure you start working on it soon!
+This example took around 7 hours to complete, so make sure you start working on it soon! Imagine how long it would take for a full mammalian genome if it takes this long for a single, relatively small chromosome.
 
 If you are wondering whether or not BRAKER3 completed its job succesfully, besides the `braker.gtf`, `braker.aa` and `braker.codingseq` files you will find in your directory, you can also open the `err` file and will notice in the last lines the following:
 
@@ -96,17 +96,9 @@ Once the genome annotation has completed, use the skills you have acquired in th
 
 3. Are all of them protein coding genes? You can compare the braker.aa and braker.gff3 files to answer this question. Explain the rationale behind your yes or no answer.
 
+4. Because of time limits we can't work on the complex tasks associated with functional annotation of the genes, but you can still get an idea of what the annotated genes may do by comparing to known genes. Use the `braker.aa` file and randomly pick a protein sequence (DO NOT use any of the first few first genes listed, explore the file a bit more. Maybe go in a few hundred or a few thousand lines). You can use [BLASTp](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins) to search for homologous proteins in human and other organisms. Use the default parameters for the BLAST search, so just copy the protein sequence and let the web-tool do its work. From our experience, though, it's better to use the [InterProScan](https://www.ebi.ac.uk/interpro/search/sequence/) tool to search for protein domains. Use the same protein you used for the BLAST search and compare both results. If you were to report this gene in a paper, what would you say about it? How many exons and introns does it have? What's the length of that gene? What's its most likely function? Please attach a screenshot of the NCBI and InterPro searches, and anything else you used to come up with your answer, including the name of the gene and the position of the genome it is located in.
 
-
-#### STILL WORKING ON THESE QUESTIONS !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-4. Because of time limits we couldn't work on functional annotation of the genes, but you can still get an idea of what functions the annotated genes may have. Use the `braker.aa` file and randomly pick a protein sequence (Please avoid using the first genes listed, explore the file a bit more). You can use the [BLASTp](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins) tool to search for homologous proteins. Use the default parameters for the BLAST search, so just copy the protein sequence and let the web-tool do its work.
-From my experience, though, it is way better to use the [InterProScan](https://www.ebi.ac.uk/interpro/search/sequence/) tool to search for protein domains. Use the same protein you used for the BLAST search and compare both results.
-
-Now, if you were to report this gene in a paper, what would you say about it? How many exons and introns does it have? What's the length of that gene? What's its most likely function?
-Please attach a screenshot of the NCBI and InterPro searches, and anything else you used to come up with your answer, including the name of the gene and the position of the genome it is located in.
-
-5. Copy the files I obtained from the genome annotation using proteins and RNA-Seq data, and answer the same questions as in 1 and 2. You can get these files with: `cp /lustre/work/frcastel/software/braker/myo_myo_rna/braker_rna.* .`. Are the annotations derived from the combination of genome and proteins comparable to those resulting from the combination of genome, proteins, and RNA-Seq data? Which of both would you trust more? Why?
-
+5. The tasks you completed using braker trained the software only on protein data. In an earlier run, we also included known transcripts from human. The results of that analysis are included in Copy the files I obtained from the genome annotation using proteins and RNA-Seq data, and answer the same questions as in 1 and 2. You can get these files with: `cp /lustre/work/frcastel/software/braker/myo_myo_rna/braker_rna.* .`. Are the annotations derived from the combination of genome and proteins comparable to those resulting from the combination of genome, proteins, and RNA-Seq data? Which of both would you trust more? Why?
 
 ##  Sources and further reading
 
