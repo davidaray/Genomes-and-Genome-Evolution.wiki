@@ -6,13 +6,17 @@ For this work, you will use a different Singularity container that was built by 
 
 To keep things organized, go to `/lustre/scratch/[eraider]/gge2024/container/` and download the container with:
 
-```bash
+```
 singularity build braker3.sif docker://teambraker/braker3:latest
 ```
 
-Lastly, the files you will use in this tutorial are available from this directory.
+This will take a while.
 
-```bash
+Lastly, the files you will use in this exercise are available from this directory. Do this.
+
+```
+mkdir -p /lustre/scratch/[eraider]/gge2024/braker
+cd /lustre/scratch/[eraider]/gge2024/braker
 cp -r /lustre/scratch/frcastel/gge2024/annotation_files .
 ```
 
@@ -88,9 +92,9 @@ Once the genome annotation has completed, use the skills you have acquired in th
 
 1. How many genes were annotated in the human reference assembly of chromosome 17?
 
-2. Based on your answer to the previous question, what is the gene density of this scaffold? That is, gene number/genome size. In this case, this scaffold is 83,257,441 bp long.
+2. Based on your answer to the previous question, what is the gene density of this scaffold? That is, gene number/genome size. In this case, this scaffold is 83,257,441 bp long. Use some googling to figure out what the gene density of human chromosome 1 is. How do the two chromosomes compare in this regard?
 
-3. Are all of them protein coding genes? You can compare the braker.aa and braker.gff3 files to answer this question.
+3. Are all of them protein coding genes? You can compare the braker.aa and braker.gff3 files to answer this question. Explain the rationale behind your yes or no answer.
 
 
 
